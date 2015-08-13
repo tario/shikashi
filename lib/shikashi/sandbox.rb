@@ -161,7 +161,11 @@ module Shikashi
 
         privileges = sandbox.privileges[source]
         if privileges
-          unless privileges.global_write_allowed? global_id
+          unless privileges.global_write_allowed? global_id or
+              value.instance_of? String or
+              value.instance_of? Fixnum or
+              value.instance_of? Numeric or
+              value.instance_of? Float
             raise SecurityError.new("Cannot assign global variable #{global_id}")
           end
         end
@@ -203,7 +207,13 @@ module Shikashi
         if privileges
           unless privileges.const_write_allowed? "#{klass}::#{const_id}"
             if (klass == Object)
-              unless privileges.const_write_allowed? const_id.to_s
+
+              unless privileges.const_write_allowed? const_id.to_s or
+                  value.instance_of? String or
+                  value.instance_of? Fixnum or
+                  value.instance_of? Numeric or
+                  value.instance_of? Float
+
                 raise SecurityError.new("Cannot assign const #{const_id}")
               end
             else
@@ -271,7 +281,7 @@ module Shikashi
       end # if
 
       def get_caller
-        caller[2].split(":").first
+        caller_locations[2].path
       end
     end # Class
 
