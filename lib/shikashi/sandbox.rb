@@ -22,7 +22,6 @@ require "rubygems"
 require "evalhook"
 require "shikashi/privileges"
 require "shikashi/pick_argument"
-require "getsource"
 require "timeout"
 
 module Shikashi
@@ -229,7 +228,7 @@ module Shikashi
             method_name = :method_missing
             klass.instance_method(:method_missing)
           end
-          dest_source = m.body.file
+          dest_source = m.source_location[0]
 
           privileges = nil
           if source != dest_source then
